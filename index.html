@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- displays site properly based on user's device -->
+
+	<link rel="icon" type="image/png" sizes="32x32" href="./assets/images/favicon-32x32.png">
+	<link rel="stylesheet" href="style.css" type="text/css"> 
+	<title>Weather app</title>
+
+	<!-- my scripts-->
+	<script type="text/javascript" src="js/features/units.js" defer></script>
+	<script type="text/javascript" src="js/main.js" defer></script>
+	<script type="text/javascript" src="js/features/search.js" defer></script>
+	<script type="text/javascript" src="js/features/hourly.js" defer></script>
+	<script type="text/javascript" src="js/features/daily.js" defer></script>
+	<script type="text/javascript" src="js/features/test.js" defer></script>
+
+	<!-- default library -->
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+
+<body>
+	<header class="wrapper">
+		<div class="header__logo">
+			<img src="assets/images/logo.svg" alt="" width="197" height="40">
+			<figcaption class="offscreen">Weather Now logo</figcaption>
+		</div>
+
+		<div class="header__units">
+			
+			<button type="button">
+				<img src="assets/images/icon-units.svg" alt="">
+				Units
+				<img src="assets/images/icon-dropdown.svg" alt="">
+			</button>
+			
+			<div class="units__content" id="switch-units">
+				<div class="content__button">
+					<input type="checkbox" id="switch-to-imperial" class="btn-1">
+					<label for="switch-to-imperial" >Switch to Imperial
+					<img src="assets/images/icon-checkmark.svg" alt="" width="14" height="11">
+					</label>
+				</div>
+				<p>Temperature</p>
+				<div class="content__button">
+					<input type="checkbox" id="temp-celsius" class="btn-2">
+					<label for="temp-celsius">Celsius &#40;°C&#41; 
+					<img src="assets/images/icon-checkmark.svg" alt="" width="14" height="11">
+					</label>
+				</div>
+				<div class="content__button">
+					<input type="checkbox" id="temp-fahrenheit" class="btn-3">
+					<label for="temp-fahrenheit">Fahrenheit &#40;°F&#41; 
+					<img src="assets/images/icon-checkmark.svg" alt="" width="14" height="11">
+					</label>
+				</div>
+
+				<hr/>
+				<p>Wind Speed</p>
+				<div class="content__button">
+					<input type="checkbox" id="wind-kmh" class="btn-4">
+					<label for="wind-kmh">km&#47;h 
+					<img src="assets/images/icon-checkmark.svg" alt="" width="14" height="11">
+					</label>
+				</div>
+				<div class="content__button">
+					<input type="checkbox" id="wind-mph" class="btn-5">
+					<label for="wind-mph">mph 
+					<img src="assets/images/icon-checkmark.svg" alt="" width="14" height="11">
+					</label>
+				</div>
+
+				<hr/>
+				<p>Precipitation</p>
+				<div class="content__button">
+					<input type="checkbox" id="precip-mm" class="btn-7">
+					<label for="precip-mm">Millimeteres &#40;mm&#41;
+					<img src="assets/images/icon-checkmark.svg" alt="" width="14" height="11">
+					</label>
+				</div>
+				<div class="content__button">
+					<input type="checkbox" id="precip-in" class="btn-8">
+					<label for="precip-in">Inches &#40;in&#41;
+					<img src="assets/images/icon-checkmark.svg" alt="" width="14" height="11">
+					</label>
+				</div>
+			</div>
+		</div>
+	</header>
+
+	<main class="wrapper">
+		<h1>How's the sky looking today?</h1>
+
+		<div class="main__search">
+			<div>
+				<i class="search__icon"></i>
+				<input id="search-value" src="text" placeholder="Search for a place.." name="search" autocomplete="off">
+				<div class="hide search__dropdown" id="search-results"></div>
+				<div class="hide search__dropdown" id="search-results-loading">
+					<i class="fa-solid fa-spinner fa-spin"></i>
+					<p>Search in progress..</p>
+				</div>
+			</div>
+			<button id="search-button">Search</button>
+		</div>
+		<h2 class="noresults hide">No results found!</h2>
+		<div class="main__container">
+			<div class="main__stats">
+				<div class="stats__background">
+					<div class="stats__location">
+						<h3 id="location">London, England</h3>
+						<p id="date">Tuesday, Aug 5, 2025</p>
+					</div>
+
+					<div class="stats__temperature">
+						<h2>20°</h2>
+					</div>
+				</div>
+				
+				<div class="stats__box">
+					<div id="stats-feelslike" class="box">
+						<p>Feels Like</p>
+						<p class="value">64°</p>
+					</div>
+					<div id="stats-humidity" class="box">
+						<p>Humidity</p>
+						<p class="value">46%</p>
+					</div>
+					<div id="stats-wind" class="box">
+						<p>Wind</p>
+						<p class="value">9 mph</p>
+					</div>
+					<div id="stats-precipitation" class="box">
+						<p>Precipitation</p>
+						<p class="value">0 in</p>
+					</div>
+				</div>
+
+				<p>Daily Forecast</p>
+				<div class="stats__dailyforecast">
+					<div class="box">
+						<p>Tue</p>
+						<img src="assets/images/icon-partly-cloudy.webp" width="50" height="50">
+						<div class="box__temps">
+							<span id="temps-1">20°</span>
+							<span id="temps-2">25°</span>
+						</div>
+					</div>
+					<div class="box">
+						<p>Tue</p>
+						<img src="assets/images/icon-partly-cloudy.webp" width="50" height="50">
+						<div class="box__temps">
+							<span id="temps-1">20°</span>
+							<span id="temps-2">25°</span>
+						</div>
+					</div>
+					<div class="box">
+						<p>Tue</p>
+						<img src="assets/images/icon-partly-cloudy.webp" width="50" height="50">
+						<div class="box__temps">
+							<span id="temps-1">20°</span>
+							<span id="temps-2">25°</span>
+						</div>
+					</div>
+					<div class="box">
+						<p>Tue</p>
+						<img src="assets/images/icon-partly-cloudy.webp" width="50" height="50">
+						<div class="box__temps">
+							<span id="temps-1">20°</span>
+							<span id="temps-2">25°</span>
+						</div>
+					</div>
+					<div class="box">
+						<p>Tue</p>
+						<img src="assets/images/icon-partly-cloudy.webp" width="50" height="50">
+						<div class="box__temps">
+							<span id="temps-1">20°</span>
+							<span id="temps-2">25°</span>
+						</div>
+					</div>
+					<div class="box">
+						<p>Tue</p>
+						<img src="assets/images/icon-partly-cloudy.webp" width="50" height="50">
+						<div class="box__temps">
+							<span id="temps-1">20°</span>
+							<span id="temps-2">25°</span>
+						</div>
+					</div>
+					<div class="box">
+						<p>Tue</p>
+						<img src="assets/images/icon-partly-cloudy.webp" width="50" height="50">
+						<div class="box__temps">
+							<span id="temps-1">20°</span>
+							<span id="temps-2">25°</span>
+						</div>
+					</div>
+				</div>
+			</div>
+
+			<div class="main__sidebar">
+				<div class="main__box">
+					<div class="box__header">
+						<p>Hourly Forecast</p>
+						<div class="box__header-menu">
+							<button type="button">
+								<p id="day">Monday</p>
+								<img src="assets/images/icon-dropdown.svg" alt="">
+							</button>
+							
+							<form class="units__content">
+								<div class="content__button">
+									<input type="radio" id="monday" name="days">
+									<label for="monday">Monday</label>
+								</div>
+								<div class="content__button">
+									<input type="radio" id="tuesday" name="days">
+									<label for="tuesday">Tuesday</label>
+								</div>
+								<div class="content__button">
+									<input type="radio" id="wednesday" name="days">
+									<label for="wednesday">Wednesday</label>
+								</div>
+								<div class="content__button">
+									<input type="radio" id="thursday" name="days">
+									<label for="thursday">Thursday</label>
+								</div>
+								<div class="content__button">
+									<input type="radio" id="friday" name="days">
+									<label for="friday">Friday</label>
+								</div>
+								<div class="content__button">
+									<input type="radio" id="saturday" name="days">
+									<label for="saturday">Saturday</label>
+								</div>
+								<div class="content__button">
+									<input type="radio" id="sunday" name="days">
+									<label for="sunday">Sunday</label>
+								</div>
+							</form>
+						</div>
+					</div>
+
+					<div class="sidebar__hourly">
+						<div class="box__hourly">
+							<div class="hourly__weather">
+								<img src="assets/images/icon-drizzle.webp" alt="" width="30" height="30">
+								<span>0 PM</span>
+							</div>
+							<div class="hourly__temps">
+								<p>20°</p>
+							</div>
+						</div>
+					</div>
+			</div>
+		</div>
+	</main>
+
+	<footer>
+		<!--just existing-->
+	</footer>
+</body>
+</html>
